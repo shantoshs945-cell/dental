@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumen Dental Studio — Clarity in Every Smile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --bg: #F6F9FB;
+    --bg-warm: #FBFAF8;
+    --glass: rgba(255,255,255,0.52);
+    --glass-soft: rgba(255,255,255,0.32);
+    --glass-border: rgba(255,255,255,0.9);
+    --teal-deep: #0E3B39;
+    --teal-mid: #1F6F65;
+    --mint: #63D2BA;
+    --mint-deep: #2F9C89;
+    --lavender: #CFE0FA;
+    --line: rgba(14,59,57,0.10);
+    --shadow-glass: 0 8px 32px rgba(20,60,58,0.08), 0 1.5px 3px rgba(20,60,58,0.06);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:
+      radial-gradient(60% 50% at 85% 8%, rgba(207,224,250,0.55) 0%, rgba(207,224,250,0) 70%),
+      radial-gradient(55% 45% at 10% 30%, rgba(99,210,186,0.28) 0%, rgba(99,210,186,0) 70%),
+      radial-gradient(50% 40% at 50% 90%, rgba(99,210,186,0.18) 0%, rgba(99,210,186,0) 70%),
+      var(--bg);
+    color: var(--teal-deep);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{ font-family:'Sora', sans-serif; letter-spacing:-0.01em; }
+
+  a{ text-decoration:none; color:inherit; }
+  ul{ list-style:none; }
+  img, svg{ display:block; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- glass utility ---------- */
+  .glass{
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+  }
+
+  /* ---------- floating background blobs ---------- */
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter: blur(60px);
+    z-index:-1;
+    opacity:0.6;
+  }
+  .blob-1{ width:420px; height:420px; top:-120px; right:-100px; background: radial-gradient(circle, rgba(99,210,186,0.45), transparent 70%); }
+  .blob-2{ width:360px; height:360px; bottom:10%; left:-140px; background: radial-gradient(circle, rgba(207,224,250,0.6), transparent 70%); }
+  .blob-3{ width:300px; height:300px; top:40%; right:10%; background: radial-gradient(circle, rgba(99,210,186,0.25), transparent 70%); }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:18px; left:50%; transform:translateX(-50%);
+    width:min(1180px, calc(100% - 40px));
+    z-index:100;
+    border-radius:100px;
+    padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Sora', sans-serif; font-weight:700; font-size:1.05rem; color:var(--teal-deep);
+  }
+  .logo-mark{ width:30px; height:30px; }
+  nav ul{ display:flex; gap:34px; font-size:0.92rem; font-weight:500; color:var(--teal-mid); }
+  nav ul li a:hover{ color:var(--teal-deep); }
+  .nav-cta{
+    background: linear-gradient(135deg, var(--mint), var(--mint-deep));
+    color:#fff; padding:10px 22px; border-radius:100px; font-weight:600; font-size:0.9rem;
+    box-shadow: 0 6px 18px rgba(47,156,137,0.35);
+  }
+  .nav-links-wrap{ display:flex; align-items:center; gap:34px; }
+  .menu-btn{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:190px 0 120px;
+    display:grid; grid-template-columns: 1.05fr 0.95fr; gap:40px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--mint-deep); background:rgba(99,210,186,0.14); border:1px solid rgba(99,210,186,0.35);
+    padding:7px 16px; border-radius:100px; margin-bottom:26px;
+  }
+  .eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--mint-deep); }
+  .hero h1{
+    font-size:3.5rem; line-height:1.06; font-weight:700; color:var(--teal-deep); margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal; font-weight:600;
+    background: linear-gradient(120deg, var(--mint-deep), var(--teal-mid));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{
+    font-size:1.08rem; line-height:1.65; color:var(--teal-mid); max-width:460px; margin-bottom:36px; font-weight:400;
+  }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--mint), var(--mint-deep));
+    color:#fff; padding:15px 30px; border-radius:100px; font-weight:600; font-size:0.95rem;
+    box-shadow: 0 10px 26px rgba(47,156,137,0.35);
+    transition: transform 0.25s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{
+    padding:15px 26px; border-radius:100px; font-weight:600; font-size:0.95rem; color:var(--teal-deep);
+    border:1px solid var(--line);
+    display:flex; align-items:center; gap:8px;
+  }
+  .hero-stats{ display:flex; gap:34px; margin-top:52px; }
+  .hero-stats div{ }
+  .hero-stats strong{ display:block; font-family:'Sora',sans-serif; font-size:1.5rem; color:var(--teal-deep); }
+  .hero-stats span{ font-size:0.82rem; color:var(--teal-mid); }
+
+  /* ---------- hero visual: glass arc panel ---------- */
+  .hero-visual{ position:relative; height:480px; }
+  .arc-card{
+    position:absolute; inset:0;
+    border-radius:32px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .arc-card svg{ width:88%; height:auto; }
+  .float-chip{
+    position:absolute; border-radius:18px; padding:14px 18px;
+    display:flex; align-items:center; gap:10px;
+    font-size:0.82rem; font-weight:600; color:var(--teal-deep);
+  }
+  .chip-1{ top:8%; left:-6%; }
+  .chip-2{ bottom:12%; right:-8%; }
+  .chip-icon{ width:34px; height:34px; border-radius:10px; background:rgba(99,210,186,0.22); display:flex; align-items:center; justify-content:center; }
+
+  /* ---------- section shared ---------- */
+  section{ padding:100px 0; position:relative; }
+  .section-head{ max-width:640px; margin:0 auto 64px; text-align:center; }
+  .section-head .eyebrow{ margin-bottom:18px; }
+  .section-head h2{ font-size:2.4rem; color:var(--teal-deep); font-weight:700; line-height:1.15; margin-bottom:16px; }
+  .section-head p{ color:var(--teal-mid); font-size:1.02rem; line-height:1.6; }
+
+  /* ---------- services ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .service-card{
+    border-radius:26px; padding:34px 28px; position:relative; overflow:hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .service-card:hover{ transform: translateY(-6px); }
+  .service-num{
+    font-family:'Sora',sans-serif; font-size:0.78rem; font-weight:600; color:var(--mint-deep);
+    letter-spacing:0.06em; margin-bottom:18px; display:block;
+  }
+  .service-icon{
+    width:52px; height:52px; border-radius:16px;
+    background: linear-gradient(135deg, rgba(99,210,186,0.25), rgba(207,224,250,0.5));
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+  }
+  .service-icon svg{ width:26px; height:26px; }
+  .service-card h3{ font-size:1.15rem; margin-bottom:10px; color:var(--teal-deep); font-weight:600; }
+  .service-card p{ font-size:0.92rem; color:var(--teal-mid); line-height:1.55; margin-bottom:18px; }
+  .service-link{ font-size:0.85rem; font-weight:600; color:var(--mint-deep); display:inline-flex; align-items:center; gap:6px; }
+
+  /* ---------- why us / process ---------- */
+  .why{
+    display:grid; grid-template-columns: 0.9fr 1.1fr; gap:60px; align-items:center;
+  }
+  .why-visual{
+    border-radius:28px; padding:36px; height:420px; position:relative; overflow:hidden;
+  }
+  .ring{
+    position:absolute; border-radius:50%; border:1px solid rgba(47,156,137,0.25);
+  }
+  .ring-1{ width:260px; height:260px; top:30%; left:20%; }
+  .ring-2{ width:180px; height:180px; top:45%; left:35%; }
+  .why-points{ display:flex; flex-direction:column; gap:28px; }
+  .why-point{ display:flex; gap:20px; }
+  .why-point .num{
+    font-family:'Sora',sans-serif; font-weight:700; font-size:1.3rem; color:var(--mint-deep);
+    min-width:44px;
+  }
+  .why-point h4{ font-size:1.08rem; margin-bottom:6px; color:var(--teal-deep); }
+  .why-point p{ font-size:0.92rem; color:var(--teal-mid); line-height:1.6; }
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .testi-card{ border-radius:24px; padding:30px; }
+  .testi-card .stars{ color:var(--mint-deep); font-size:0.9rem; margin-bottom:16px; letter-spacing:2px; }
+  .testi-card p{ font-size:0.95rem; color:var(--teal-mid); line-height:1.6; margin-bottom:22px; }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    background: linear-gradient(135deg, var(--mint), var(--lavender));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Sora',sans-serif; font-weight:700; color:#fff; font-size:0.85rem;
+  }
+  .testi-person strong{ display:block; font-size:0.88rem; color:var(--teal-deep); }
+  .testi-person span{ font-size:0.78rem; color:var(--teal-mid); }
+
+  /* ---------- booking cta ---------- */
+  .cta-panel{
+    border-radius:32px; padding:70px 60px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-panel h2{ font-size:2.2rem; color:var(--teal-deep); margin-bottom:16px; }
+  .cta-panel p{ color:var(--teal-mid); max-width:480px; margin:0 auto 34px; line-height:1.6; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:60px 0 40px; }
+  .footer-top{
+    display:grid; grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr; gap:40px;
+    padding-bottom:44px; border-bottom:1px solid var(--line);
+  }
+  .footer-top h4{ font-size:0.85rem; color:var(--teal-deep); margin-bottom:18px; text-transform:uppercase; letter-spacing:0.06em; }
+  .footer-top ul li{ margin-bottom:10px; font-size:0.9rem; color:var(--teal-mid); }
+  .footer-top ul li a:hover{ color:var(--teal-deep); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; padding-top:28px; font-size:0.82rem; color:var(--teal-mid);
+  }
+
+  /* ---------- reveal animation base ---------- */
+  .reveal{ opacity:0; transform: translateY(28px); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1 !important; transform:none !important; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px){
+    nav ul, .nav-cta{ display:none; }
+    .hero{ grid-template-columns:1fr; padding-top:150px; }
+    .hero h1{ font-size:2.5rem; }
+    .hero-visual{ height:340px; order:-1; }
+    .why{ grid-template-columns:1fr; }
+    .services-grid{ grid-template-columns:1fr 1fr; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .footer-top{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 560px){
+    .wrap{ padding:0 20px; }
+    .hero h1{ font-size:2rem; }
+    .services-grid{ grid-template-columns:1fr; }
+    .footer-top{ grid-template-columns:1fr; }
+    .cta-panel{ padding:50px 24px; }
+    header{ padding:12px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<header class="glass">
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
+      <path d="M16 4C11 4 8 8 8 13c0 3 1 5 1.5 8 .4 2.3 1 6 3 6s2-3.5 2.2-6.2c.1-1.3.4-2.3 1.3-2.3s1.2 1 1.3 2.3C17.5 23.5 17.5 27 19.5 27s2.6-3.7 3-6c.5-3 1.5-5 1.5-8 0-5-3-9-8-9Z" stroke="#0E3B39" stroke-width="1.4" stroke-linejoin="round"/>
+    </svg>
+    Lumen Dental Studio
+  </div>
+  <div class="nav-links-wrap">
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Lumen</a></li>
+        <li><a href="#testimonials">Patients</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#book" class="nav-cta">Book a visit</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span>Kakinada's clearest smile studio</div>
+      <h1>Dental care with <em>clarity,</em><br>built into every visit.</h1>
+      <p>Lumen Dental Studio pairs gentle, precise dentistry with a calm, glass-lit space — so every checkup feels less like a procedure and more like a pause in your day.</p>
+      <div class="hero-ctas">
+        <a href="#book" class="btn-primary">Book an appointment</a>
+        <a href="#services" class="btn-ghost">See our services →</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>12+</strong><span>years in practice</span></div>
+        <div><strong>8,400+</strong><span>smiles treated</span></div>
+        <div><strong>4.9★</strong><span>average rating</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="arc-card glass">
+        <svg viewBox="0 0 300 300" fill="none">
+          <path id="smile-arc" d="M40 120 Q150 220 260 120" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="60" cy="90" r="3" fill="#63D2BA"/>
+          <circle cx="240" cy="90" r="3" fill="#63D2BA"/>
+          <path d="M90 70 Q150 130 210 70" stroke="#CFE0FA" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+          <defs>
+            <linearGradient id="g1" x1="40" y1="120" x2="260" y2="120" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#63D2BA"/>
+              <stop offset="1" stop-color="#1F6F65"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="float-chip glass chip-1">
+        <div class="chip-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="#1F6F65" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        Painless cleanings
+      </div>
+      <div class="float-chip glass chip-2">
+        <div class="chip-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#1F6F65" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        Same-day emergency slots
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>What we treat</div>
+      <h2>Every service, under one calm roof.</h2>
+      <p>From routine checkups to full smile restorations — six focused specialties, delivered by the same steady team.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card glass reveal">
+        <span class="service-num">01 — Preventive</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-4 0-6 3-6 7 0 2 .6 3.5 1 5.5.3 1.5.7 4 2 4s1.3-2.2 1.5-4c.1-.9.3-1.5.9-1.5s.8.6.9 1.5c.2 1.8.2 4 1.5 4s1.7-2.5 2-4c.4-2 1-3.5 1-5.5 0-4-2-7-6-7Z" stroke="#1F6F65" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>General Dentistry</h3>
+        <p>Checkups, cleanings, and cavity care to keep small issues from becoming big ones.</p>
+        <a href="#book" class="service-link">Book a checkup →</a>
+      </div>
+
+      <div class="service-card glass reveal">
+        <span class="service-num">02 — Aesthetic</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l6 6L20 6" stroke="#1F6F65" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Cosmetic Dentistry</h3>
+        <p>Veneers, bonding, and shaping to refine your smile without overhauling it.</p>
+        <a href="#book" class="service-link">Explore options →</a>
+      </div>
+
+      <div class="service-card glass reveal">
+        <span class="service-num">03 — Alignment</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 4v16M18 4v16M6 12h12" stroke="#1F6F65" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Orthodontics</h3>
+        <p>Clear aligners and traditional braces, mapped out with a 3D bite scan.</p>
+        <a href="#book" class="service-link">Start assessment →</a>
+      </div>
+
+      <div class="service-card glass reveal">
+        <span class="service-num">04 — Restorative</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="9" r="4" stroke="#1F6F65" stroke-width="1.6"/><path d="M12 13v7M9 20h6" stroke="#1F6F65" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Dental Implants</h3>
+        <p>Titanium-root implants and crowns that hold, chew, and last like the original.</p>
+        <a href="#book" class="service-link">Check candidacy →</a>
+      </div>
+
+      <div class="service-card glass reveal">
+        <span class="service-num">05 — Relief</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2" stroke="#1F6F65" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Root Canal Therapy</h3>
+        <p>Same-week relief for deep decay or infection, done under gentle sedation.</p>
+        <a href="#book" class="service-link">Ask about pain relief →</a>
+      </div>
+
+      <div class="service-card glass reveal">
+        <span class="service-num">06 — Family</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="#1F6F65" stroke-width="1.5"/><circle cx="17" cy="9" r="2.4" stroke="#1F6F65" stroke-width="1.5"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5" stroke="#1F6F65" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Pediatric Dentistry</h3>
+        <p>First visits, sealants, and fluoride care built around younger patients' comfort.</p>
+        <a href="#book" class="service-link">Book for your child →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why" class="wrap">
+    <div class="why">
+      <div class="why-visual glass reveal">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+      </div>
+      <div class="why-points">
+        <div class="section-head" style="text-align:left; margin-bottom:8px; max-width:100%;">
+          <div class="eyebrow"><span class="dot"></span>Why patients stay</div>
+          <h2 style="font-size:2rem;">A practice built around fewer surprises.</h2>
+        </div>
+        <div class="why-point reveal">
+          <span class="num">01</span>
+          <div><h4>Digital bite scans, no goopy molds</h4><p>Every treatment plan starts with a 3D scan, so you see exactly what we see.</p></div>
+        </div>
+        <div class="why-point reveal">
+          <span class="num">02</span>
+          <div><h4>Transparent, upfront pricing</h4><p>You get a written estimate before any work begins — no surprise line items.</p></div>
+        </div>
+        <div class="why-point reveal">
+          <span class="num">03</span>
+          <div><h4>Same dentist, every visit</h4><p>Continuity of care means less repeating your history and more getting treated.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>Patient notes</div>
+      <h2>Trusted by families across Kakinada.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I used to dread checkups. This is the first clinic where I actually don't mind going back."</p>
+        <div class="testi-person"><div class="avatar">R</div><div><strong>Ramesh K.</strong><span>Patient since 2022</span></div></div>
+      </div>
+      <div class="testi-card glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Booked my daughter's first visit here — the pediatric team made her genuinely excited to go."</p>
+        <div class="testi-person"><div class="avatar">S</div><div><strong>Sowmya P.</strong><span>Parent, 2 children</span></div></div>
+      </div>
+      <div class="testi-card glass reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Got my implant done in three visits with a clear price upfront. No hidden costs, no pressure."</p>
+        <div class="testi-person"><div class="avatar">A</div><div><strong>Arjun N.</strong><span>Implant patient</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <section id="book" class="wrap">
+    <div class="cta-panel glass reveal">
+      <h2>Ready for a clearer smile?</h2>
+      <p>Slots open every weekday morning and Saturday. Same-day emergency appointments available by phone.</p>
+      <div class="hero-ctas" style="justify-content:center;">
+        <a href="tel:+911234567890" class="btn-primary">Call to book</a>
+        <a href="#contact" class="btn-ghost">Message us →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="wrap">
+  <div class="footer-top">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <svg class="logo-mark" viewBox="0 0 32 32" fill="none"><path d="M16 4C11 4 8 8 8 13c0 3 1 5 1.5 8 .4 2.3 1 6 3 6s2-3.5 2.2-6.2c.1-1.3.4-2.3 1.3-2.3s1.2 1 1.3 2.3C17.5 23.5 17.5 27 19.5 27s2.6-3.7 3-6c.5-3 1.5-5 1.5-8 0-5-3-9-8-9Z" stroke="#0E3B39" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Lumen Dental Studio
+      </div>
+      <p style="font-size:0.9rem; color:var(--teal-mid); max-width:260px; line-height:1.6;">A calm, glass-lit dental practice in the heart of Kakinada — general, cosmetic, and family care under one roof.</p>
+    </div>
+    <div>
+      <h4>Clinic</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Lumen</a></li>
+        <li><a href="#testimonials">Patients</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <ul>
+        <li>Mon – Fri: 9am – 7pm</li>
+        <li>Saturday: 10am – 4pm</li>
+        <li>Sunday: Emergencies only</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li>Main Road, Kakinada, AP</li>
+        <li>+91 12345 67890</li>
+        <li>hello@lumendental.demo</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Lumen Dental Studio. Demo site for portfolio purposes.</span>
+    <span>Made with care.</span>
+  </div>
+</footer>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // draw-in smile arc on load
+  const arc = document.getElementById('smile-arc');
+  if(arc){
+    const len = arc.getTotalLength();
+    gsap.set(arc, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(arc, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.out', delay: 0.3 });
+  }
+
+  gsap.from('.hero-copy > *', {
+    y: 24, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power2.out', delay: 0.2
+  });
+  gsap.from('.hero-visual', {
+    scale: 0.92, opacity: 0, duration: 1, ease: 'power2.out', delay: 0.35
+  });
+  gsap.from('.float-chip', {
+    y: 16, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out', delay: 1
+  });
+
+  document.querySelectorAll('.reveal').forEach((el) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  gsap.to('.blob-1', { y: 40, x: -20, duration: 8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.blob-2', { y: -30, x: 20, duration: 10, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('.blob-3', { y: 25, x: -15, duration: 9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+</script>
+
+</body>
+</html>
